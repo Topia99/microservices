@@ -1,0 +1,36 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb # telling spring boot the endpoint to connect to the database
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ''
+  h2:
+    console:
+      enabled: true # telling spring boot to enable h2 console, so I can login to h2 console from browser and see the record
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update # telling the spring boot framework. If there are no tables created inside my internal h2 database. please create them base on the sql instruction.
+    show-sql: true # print sql query execution to the console
+  config:
+    import:
+      - "application_qa.yml"
+      - "application_prod.yml"
+  profiles:
+    active:
+      - "qa"
+
+
+build:
+  version: "3.0"
+
+accounts:
+  message: "Welcome to EazyBank accounts related local APIs"
+  contactDetails:
+    name: "Jason Zeng - Developer"
+    email: "jasonzeng@gmail.com"
+  onCallSupport:
+    - (555)555-1234
+    - (555)523-1345
